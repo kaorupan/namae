@@ -23,6 +23,8 @@ const CONF = JSON.parse(readFileSync(join(ROOT, "site.config.json"), "utf8"));
 const SITE = CONF.name, BASE = CONF.baseUrl.replace(/\/$/, "");
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// 楽天アフィリエイト：既存のIDで楽天市場の検索ページへ送るテキストリンク（特定商品の紹介ではない）
+const rakutenSearch = (q) => `https://hb.afl.rakuten.co.jp/ichiba/5aa3c733.11931cf2.5aa3c734.8588c480/?pc=${encodeURIComponent(`https://search.rakuten.co.jp/search/mall/${q}/`)}&link_type=text`;
 const NAME = { ten: "天格", jin: "人格", chi: "地格", gai: "外格", sou: "総格" };
 const ROLE = {
   ten: "家系から受けつぐ運。自分では変えにくいので、吉凶は重く見ません。",
@@ -233,6 +235,11 @@ ${ERAS.map((e, i) => { const ps = people.filter((p) => p.era === e); return ps.l
 </form>
 </section>
 <div id="result" aria-live="polite" hidden></div>
+<section class="sec" aria-labelledby="baby">
+<h2 id="baby">赤ちゃんの名前を考えている方へ</h2>
+<p>名字に合う名前を姓名判断の評価順にさがしたり、候補を並べてくらべたりできます。名前が決まったあとの準備（命名書など）も、赤ちゃんの名前さがしのページにまとめています。</p>
+<p class="cta-row"><a class="btn" href="akachan/">名字に合う名前をさがす</a> <a class="btn btn-sub" href="nazuke/">候補をくらべる</a></p>
+</section>
 <section class="sec" aria-labelledby="m">
 <h2 id="m">評価の見方</h2>
 <ul class="marks">${C.MARKS.map((m) => `<li><b>${m.mark}</b><span><strong>${m.label}</strong>：${esc(m.text)}</span></li>`).join("")}</ul>
@@ -344,6 +351,22 @@ write("akachan", page({ path: "akachan/", title: `【無料】赤ちゃんの姓
 <p><a id="ak-mylist" class="ak-mylist" href="../nazuke/">♥ 名づけ候補くらべを見る →</a></p>
 <p class="note">名前をタップすると、五格のくわしい結果が見られます。ここにある読みは一例です。名前の読み方は、常識の範囲で自由に決められます。評価は画数から出した目安なので、響きや意味、家族の思いも大切にしてください。</p>
 </section>
+<section class="sec prose" id="ak-pr" aria-label="楽天アフィリエイトの商品紹介">
+<h2>名前が決まったら <small>PR</small></h2>
+<p><strong>PR</strong>　楽天市場で、名づけや出産の準備に使えるものをカテゴリごとにさがせるリンクをまとめました。リンク先で購入が行われた場合、当サイトに報酬が入ることがあります。</p>
+<h3>名前を決める・残す</h3>
+<ul>
+<li><a href="${rakutenSearch("命名書")}" rel="sponsored noopener" target="_blank">命名書を楽天市場で見る</a>（名前や生年月日などを書いて残すもの）</li>
+<li><a href="${rakutenSearch("名づけ 本")}" rel="sponsored noopener" target="_blank">名づけの本を楽天市場で見る</a>（漢字の意味や由来をくらべる参考に）</li>
+<li><a href="${rakutenSearch("ベビーアルバム")}" rel="sponsored noopener" target="_blank">ベビーアルバムを楽天市場で見る</a>（写真や成長の記録をまとめるもの）</li>
+</ul>
+<h3>出産・赤ちゃんの準備</h3>
+<ul>
+<li><a href="${rakutenSearch("出産準備")}" rel="sponsored noopener" target="_blank">出産準備グッズを楽天市場で見る</a></li>
+<li><a href="${rakutenSearch("母子手帳ケース")}" rel="sponsored noopener" target="_blank">母子手帳ケースを楽天市場で見る</a>（母子手帳や診察券をまとめるもの）</li>
+<li><a href="${rakutenSearch("出産内祝い")}" rel="sponsored noopener" target="_blank">出産内祝いを楽天市場で見る</a>（お祝いへのお返しを選ぶときに）</li>
+</ul>
+</section>
 ${akYomi.indexHtml}
 <section class="sec" aria-labelledby="ah">
 <h2 id="ah">名前のさがし方</h2>
@@ -378,14 +401,7 @@ ${akYomi.indexHtml}
 <h4>きょうだいと漢字をそろえるべきですか？</h4><p>そろえるかどうかは家庭の考え方によります。一字を共通にすると統一感が出ますが、それぞれの個性に合わせた名前も素敵です。画数の評価は一人ひとりで見てください。</p>
 <h4>独特な読みの名前は届け出られますか？</h4><p>戸籍に記載される読み仮名は、一般的に認められている読み方であることが求められます。迷う場合は、出生届を出す前に市区町村の窓口で確認しておくと安心です。</p>
 </section>
-<section class="sec prose" aria-label="楽天アフィリエイトの商品紹介">
-<h2>名前が決まったら</h2>
-<p><strong>PR</strong>　名前が決まったら、命名書に書いて写真と一緒に残すご家庭も多いようです。候補を考えている段階では、名づけの本で漢字の意味や由来をくらべるのも参考になります。</p>
-<ul>
-<li><a href="https://hb.afl.rakuten.co.jp/ichiba/5aa3c733.11931cf2.5aa3c734.8588c480/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%E5%91%BD%E5%90%8D%E6%9B%B8%2F&link_type=text" rel="sponsored noopener" target="_blank">命名書を楽天市場で見る</a></li>
-<li><a href="https://hb.afl.rakuten.co.jp/ichiba/5aa3c733.11931cf2.5aa3c734.8588c480/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%E5%90%8D%E3%81%A5%E3%81%91%20%E6%9C%AC%2F&link_type=text" rel="sponsored noopener" target="_blank">名づけの本を楽天市場で見る</a></li>
-</ul>
-</section>` }));
+` }));
 
 // ---- 名づけ候補くらべ ----
 write("nazuke", page({ path: "nazuke/", title: `名づけ候補くらべ｜赤ちゃんの名前を画数・意味・読みで比較【無料】`, h1: "名づけ候補くらべ",
@@ -437,6 +453,11 @@ write("nazuke", page({ path: "nazuke/", title: `名づけ候補くらべ｜赤�
 <ol id="nz-list" class="nz-list" aria-live="polite"></ol>
 <p><button id="nz-clear" class="nz-clear" type="button">候補を全部消す</button></p>
 <p class="note">名前をタップすると、くわしい五格と似ている偉人が見られます。評価は画数から出した目安です。響きや意味、家族の思いも大切にして選んでください。</p>
+</section>
+<section class="sec" aria-labelledby="n-next">
+<h2 id="n-next">候補が決まったら・まだ迷ったら</h2>
+<p>候補が絞れてきたら、名前を残す準備や出産の準備も見ておくと安心です。まだ候補を増やしたいときは、名字に合う名前を評価順にさがせます。</p>
+<p class="cta-row"><a class="btn" href="../akachan/#ak-pr">名前が決まったあとの準備を見る</a> <a class="btn btn-sub" href="../akachan/">名字に合う名前をさがす</a></p>
 </section>
 <section class="sec" aria-labelledby="nk">
 <h2 id="nk">名前に使う漢字をさがす</h2>
