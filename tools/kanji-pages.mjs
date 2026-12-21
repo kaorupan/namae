@@ -150,7 +150,11 @@ ${near.length ? `<nav class="sec" aria-labelledby="lx"><h2 id="lx">「${esc(r[0]
   write("kanji/bushu", page({ path: "kanji/bushu/", title: "部首一覧と呼び方｜さんずい・きへんなど部首から漢字をさがす", h1: "部首から漢字をさがす",
     desc: "名前に使える漢字を、部首からさがせる一覧です。部首の呼び名（さんずい・きへんなど）と、その部首の漢字の数がわかります。",
     crumbs: [{ name: "漢字辞典", path: "kanji/" }, { name: "部首", path: "kanji/bushu/" }],
-    body: `<section class="sec"><ul class="bushu-list">${radList.map((n) => `<li><a href="${n}/"><b>${esc(byRad.get(n)[0].radCh)}</b><span>${esc(radName(n))}</span><small>${byRad.get(n).length}字</small></a></li>`).join("")}</ul>
+    body: `<p class="lead">名前に使える常用漢字・人名用漢字を、部首（さんずい・きへん・くさかんむりなど）からさがせる一覧です。部首を選ぶと、その部首の漢字を画数の少ない順に確認できます。</p>
+<section class="sec prose" aria-labelledby="bu1"><h2 id="bu1">名づけで部首からさがすときの見方</h2>
+<p>部首は漢字の意味の手がかりになります。たとえば「さんずい（氵）」は水や海、「きへん（木）」は木や自然、「くさかんむり（艹）」は草花にまつわる字が多く集まります。名前にこめたいイメージが先に決まっているときは、部首から候補を絞ると、響きだけでは出会えない字が見つかります。</p>
+<p>気になる字が見つかったら、字のページで読み方・画数・意味を確認し、<a href="../../akachan/">赤ちゃんの姓名判断・名前さがし</a>や<a href="../../nazuke/">名づけ候補くらべ</a>で名字との画数のバランスを確かめてみてください。読みからさがしたいときは<a href="../yomi/">読み別の一覧</a>、画数からさがしたいときは<a href="../kakusu/">画数別の一覧</a>も使えます。</p></section>
+<section class="sec" aria-labelledby="bu2"><h2 id="bu2">部首の一覧</h2><ul class="bushu-list">${radList.map((n) => `<li><a href="${n}/"><b>${esc(byRad.get(n)[0].radCh)}</b><span>${esc(radName(n))}</span><small>${byRad.get(n).length}字</small></a></li>`).join("")}</ul>
 <p class="note">部首は康熙字典の214部首の分け方によります。辞書によって部首が異なる字もあります。</p></section>` }));
   urls.push("kanji/bushu/");
 
